@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electron Tasks</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #e0f2fe 0, #eff6ff 30%, #f8fafc 60%, #f1f5f9 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main {
+      width: min(960px, 100%);
+      padding: 32px;
+    }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      font-size: 28px;
+    }
+
+    .badge {
+      background: #0ea5e9;
+      color: #f8fafc;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 20px 16px;
+      box-shadow:
+        0 30px 60px -40px rgba(15, 23, 42, 0.6),
+        0 12px 30px -18px rgba(15, 23, 42, 0.2);
+    }
+
+    #status {
+      margin: 0 0 12px;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: linear-gradient(120deg, #ffffff, #f8fafc);
+      box-shadow: 0 6px 12px -12px rgba(15, 23, 42, 0.45);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      padding: 6px 10px;
+      font-weight: 600;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0ea5e9;
+      border: 1px solid #bae6fd;
+    }
+
+    .task-text {
+      flex: 1;
+      font-size: 16px;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Tasks from SQLite</h1>
+      <span class="badge">Live data</span>
+    </header>
+
+    <section class="card">
+      <p id="status">Loading tasks...</p>
+      <ul id="tasks" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
